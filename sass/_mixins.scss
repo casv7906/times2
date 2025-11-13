@@ -1,0 +1,73 @@
+// Foundation Mixins
+// =================
+
+@use 'sass:map';
+@use 'variables' as *;
+
+// Placeholder for future mixins
+// You can add your custom mixins here
+
+// Responsive breakpoint mixin
+@mixin respond-to($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  } @else {
+    @warn "Unknown breakpoint: `#{$breakpoint}`";
+  }
+}
+
+// Flexbox utilities
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// Button reset
+@mixin button-reset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  // Note: background is intentionally not reset here
+  // so buttons can have their own background colors
+}
+
+// Transition mixin
+@mixin transition($property: all, $duration: base, $timing: ease-in-out) {
+  $duration-value: map.get($transition-duration, $duration);
+  $timing-value: map.get($transition-timing, $timing);
+  
+  transition: $property $duration-value $timing-value;
+}
+
+// Truncate text
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Visually hidden (for accessibility)
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

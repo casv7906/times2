@@ -1,0 +1,81 @@
+// Foundation Functions
+// ====================
+
+@use 'sass:map';
+@use 'variables' as *;
+
+// Color function to get color from palette
+@function color($color-name) {
+  @if map.has-key($colors, $color-name) {
+    @return map.get($colors, $color-name);
+  }
+  @warn "Unknown color: `#{$color-name}`";
+  @return null;
+}
+
+// Spacing function
+@function spacing($size) {
+  @if map.has-key($spacing, $size) {
+    @return map.get($spacing, $size);
+  }
+  @warn "Unknown spacing size: `#{$size}`";
+  @return null;
+}
+
+// Font size function
+@function font-size($size) {
+  @if map.has-key($font-sizes, $size) {
+    @return map.get($font-sizes, $size);
+  }
+  @warn "Unknown font size: `#{$size}`";
+  @return null;
+}
+
+// Font weight function
+@function font-weight($weight) {
+  @if map.has-key($font-weights, $weight) {
+    @return map.get($font-weights, $weight);
+  }
+  @warn "Unknown font weight: `#{$weight}`";
+  @return null;
+}
+
+// Line height function
+@function line-height($height) {
+  @if map.has-key($line-heights, $height) {
+    @return map.get($line-heights, $height);
+  }
+  @warn "Unknown line height: `#{$height}`";
+  @return null;
+}
+
+// Border radius function
+@function border-radius($radius) {
+  @if map.has-key($border-radius, $radius) {
+    @return map.get($border-radius, $radius);
+  }
+  @warn "Unknown border radius: `#{$radius}`";
+  @return null;
+}
+
+// Shadow function
+@function shadow($shadow-name) {
+  @if map.has-key($shadows, $shadow-name) {
+    $shadow-value: map.get($shadows, $shadow-name);
+    @if type-of($shadow-value) == list {
+      @return $shadow-value;
+    }
+    @return $shadow-value;
+  }
+  @warn "Unknown shadow: `#{$shadow-name}`";
+  @return null;
+}
+
+// Z-index function
+@function z-index($level) {
+  @if map.has-key($z-index, $level) {
+    @return map.get($z-index, $level);
+  }
+  @warn "Unknown z-index level: `#{$level}`";
+  @return null;
+}
